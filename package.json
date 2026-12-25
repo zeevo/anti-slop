@@ -1,0 +1,33 @@
+{
+  "name": "oxlint-plugin-anti-slop-extras",
+  "version": "0.1.0",
+  "description": "The anti-slop Oxlint rules that @cloudflare/oxlint-config does not cover.",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/zeevo/oxlint-plugin-anti-slop-extras.git"
+  },
+  "type": "module",
+  "exports": "./dist/index.js",
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "prepack": "pnpm build",
+    "test": "node --test \"src/**/*.test.ts\"",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@oxlint/plugins": "^1.97.0"
+  },
+  "devDependencies": {
+    "@types/node": "^24.13.3",
+    "oxlint": "^1.97.0",
+    "typescript": "^7.0.2"
+  },
+  "packageManager": "pnpm@11.25.0",
+  "engines": {
+    "node": "^22.18.0 || >=24.0.0"
+  }
+}
