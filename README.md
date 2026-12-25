@@ -14,10 +14,10 @@ The [anti-slop](https://github.com/dmmulroy/anti-slop) Oxlint rules that [`@clou
 
 ## Setup
 
-Set up `@cloudflare/oxlint-config` first, then install the release tarball. It is not on npm.
+Set up `@cloudflare/oxlint-config` first, then install the plugin:
 
 ```sh
-pnpm add -D https://github.com/zeevo/oxlint-plugin-anti-slop-extras/releases/download/v0.1.0/oxlint-plugin-anti-slop-extras-0.1.0.tgz
+pnpm add -D oxlint-plugin-anti-slop-extras
 ```
 
 ```ts
@@ -37,9 +37,12 @@ export default defineConfig({
     "anti-slop/require-safety-comment-for-type-assertion": "error",
     "quality/no-known-value-widening": "error",
     "quality/no-object-parameters": "error",
+    "unicorn/catch-error-name": ["error", { ignore: ["^cause$"] }],
   },
 });
 ```
+
+Name a caught `unknown` parameter `cause`, as in `.catch((cause: unknown) => ...)`. It is the one name `no-unknown-parameters` accepts, and the `catch-error-name` option lets it through.
 
 ## Credit
 
