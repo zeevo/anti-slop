@@ -1,4 +1,4 @@
-# oxlint-plugin-anti-slop-extras
+# @zeevo/anti-slop
 
 The [anti-slop](https://github.com/dmmulroy/anti-slop) Oxlint rules that [`@cloudflare/oxlint-config`](https://github.com/cloudflare/oxlint-config) does not cover. Use the two together.
 
@@ -17,7 +17,7 @@ The [anti-slop](https://github.com/dmmulroy/anti-slop) Oxlint rules that [`@clou
 Set up `@cloudflare/oxlint-config` first, then install the plugin:
 
 ```sh
-pnpm add -D oxlint-plugin-anti-slop-extras
+pnpm add -D @zeevo/anti-slop
 ```
 
 ```ts
@@ -28,7 +28,7 @@ export default defineConfig({
   extends: [cloudflare],
   env: cloudflare.env,
   ignorePatterns: cloudflare.ignorePatterns,
-  jsPlugins: [{ name: "anti-slop", specifier: "oxlint-plugin-anti-slop-extras" }],
+  jsPlugins: [{ name: "anti-slop", specifier: "@zeevo/anti-slop" }],
   rules: {
     "anti-slop/no-module-mocking": "error",
     "anti-slop/no-runtime-typeof": "error",
